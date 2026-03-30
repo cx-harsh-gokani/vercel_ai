@@ -13,7 +13,13 @@ run(async () => {
     },
   });
 
-  const sourceUrl = source.providerMetadata?.xai?.videoUrl as string;
+  const sourceUrl = source.providerMetadata?.xai?.videoUrl as
+    | string
+    | undefined;
+  if (sourceUrl == null) {
+    throw new Error('xAI provider metadata did not include a source videoUrl.');
+  }
+
   console.log('Source video URL:', sourceUrl);
 
   console.log('\nStep 2: editing with unsupported params...');
